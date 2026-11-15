@@ -1,0 +1,9 @@
+allowed_root: "C:/assistant-sandbox"
+model: "llama3.1:8b"
+max_file_bytes: 100000
+max_agent_steps: 6
+audit_db: "audit.db"
+max_web_bytes: 1000000
+trusted_domains:
+  - "docs.python.org"
+  - "pravo.gov.ru"
