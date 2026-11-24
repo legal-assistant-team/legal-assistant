@@ -24,3 +24,30 @@ def resolve_allowed(user_path: str, allowed_root: str) -> Path:
         if ":" in part or part.endswith((".", " ")) or base in RESERVED:
             raise PathNotAllowed(f"Недопустимое имя в пути: {user_path}")
     return target
+
+RISK = {
+    "find_file": "low",
+    "read_file": "low",
+    "file_size": "low",
+    "search_legal": "low",
+    "web_search": "low",
+    "system_info": "low",
+    "list_processes": "low",
+    "fetch_url": "medium",
+    "open_url": "medium",
+    "open_file": "medium",
+    "run_program": "medium",
+    "delete_file": "high",
+}
+
+
+def decide(tool_name: str) -> str:
+    """Возвращает 'allow', 'ask' или 'deny'."""
+    if not isinstance(tool_name, str):
+        return "deny"
+    risk = RISK.get(tool_name)
+    if risk is None:
+        return "deny"       # неизвестный инструмент: запрещено
+    if risk == "low":
+        return "allow"      # чтение: можно сразу
+    return "ask"            # средний и высокий риск: спросить человека
