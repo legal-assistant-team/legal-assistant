@@ -2,6 +2,8 @@ import tkinter as tk
 from tkinter import scrolledtext
 
 def get_answer():
+    question = entry.get()
+    # TODO: заменить на ask(question, confirm) из assistant.api
     answer_text = "Согласно ст. 450 ГК РФ, расторжение договора возможно...\n\nИсточник: ГК РФ, ст. 450, ред. от 2026-06-10\nСправочная информация"
     text_area.delete(1.0, tk.END)
     text_area.insert(tk.INSERT, answer_text)
