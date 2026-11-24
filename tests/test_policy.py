@@ -6,7 +6,7 @@ windows_only = pytest.mark.skipif(
 
 from assistant.security.policy import resolve_allowed
 from assistant.exceptions import PathNotAllowed
-
+from assistant.security.policy import resolve_allowed, decide, RISK
 def test_file_inside_is_allowed(tmp_path):
     (tmp_path / "a.txt").write_text("привет", encoding="utf-8")
     result = resolve_allowed("a.txt", str(tmp_path))
@@ -41,3 +41,40 @@ def test_drive_letter_case_is_ignored(tmp_path):
     f.write_text("привет", encoding="utf-8")
     swapped = str(f)[0].swapcase() + str(f)[1:]   # C:\... -> c:\...
     assert resolve_allowed(swapped, str(tmp_path)) == f.resolve()
+    
+@pytest.mark.parametrize("tool", [
+    "find_file", "read_file", "file_size", "search_legal",
+    "web_search", "system_info", "list_processes",
+])
+def test_low_risk_is_allowed(tool):
+    assert decide(tool) == "allow"
+
+
+@pytest.mark.parametrize("tool", [
+    "fetch_url", "open_url", "open_file", "run_program", "delete_file",
+])
+def test_medium_and_high_risk_asks(tool):
+    assert decide(tool) == "ask"
+
+
+@pytest.mark.parametrize("tool", [
+    "",                # пустая строка
+    "unknown_tool",    # такого нет в таблице
+    "DELETE_FILE",     # другой регистр
+    "Delete_File",
+    " read_file",      # пробел спереди
+    "read_file ",      # пробел сзади
+    "read_file\n",     # перевод строки
+    "rm",
+])
+def test_unknown_tool_is_denied(tool):
+    assert decide(tool) == "deny"
+
+
+@pytest.mark.parametrize("tool", [None, 123, ["read_file"]])
+def test_non_string_is_denied(tool):
+    assert decide(tool) == "deny"
+
+
+def test_risk_table_has_valid_levels():
+    assert set(RISK.values()) <= {"low", "medium", "high"}
