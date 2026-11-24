@@ -6,3 +6,6 @@ class PathNotAllowed(PolicyError):
 
 class ActionDenied(PolicyError):
     """Действие запрещено или человек отказал."""
+
+class ArticleNotFound(Exception):
+    """Статья не найдена в базе данных!"""
