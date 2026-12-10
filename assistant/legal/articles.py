@@ -1,5 +1,6 @@
-import os
-import json
+import os  # Импортируем библиотеку os
+import json  # Импортируем библиотеку json
+from pathlib import Path  # Импортируем Path из pathlib
 from ..exceptions import ArticleNotFound
 
 def load_articles(file_path):
@@ -8,7 +9,7 @@ def load_articles(file_path):
     Параметры:
         file_path - строковое значение пути к файлу
     """
-    f = open(file_path, "r")
+    f = open(file_path, "r", encoding="UTF-8")
     return json.load(f)
 
 
@@ -19,12 +20,14 @@ def get_article(article_number) -> dict:
         article_number - строковое значение номера статьи
     """
     result = None
-    files = os.listdir('assistant/legal/data')  # Получаем список файлов из директории
-    files_json = [f for f in files if f.endswith('.json')]  # List comprehensions. Формируется список из файлов в формате .json
+    # files = os.listdir('assistant/legal/data')  # Получаем список файлов из директории. Ниже через Path
+    # files_json = [f for f in files if f.endswith('.json')]  # List comprehensions. Формируется список из файлов в формате .json
+    data_dir = Path(__file__).parent/"data"
+    files_json = data_dir.glob("*.json")
     for file in files_json:
         # Перебираем все файлы
-        file_path = 'assistant/legal/data/' + file  # Полный путь к файлу от корня проекта
-        file_json = load_articles(file_path)  # Получение словаря json по полному пути
+        # file_path = 'assistant/legal/data/' + file  # Полный путь к файлу от корня проекта
+        file_json = load_articles(file)  # Получение словаря json по полному пути
         for article in file_json:
             # Перебираем статьи из файла
             if article["article"] == article_number:
