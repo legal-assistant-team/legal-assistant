@@ -78,3 +78,4 @@ def test_non_string_is_denied(tool):
 
 def test_risk_table_has_valid_levels():
     assert set(RISK.values()) <= {"low", "medium", "high"}
+    
