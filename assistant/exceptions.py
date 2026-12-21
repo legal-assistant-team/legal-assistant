@@ -9,3 +9,6 @@ class ActionDenied(PolicyError):
 
 class ArticleNotFound(Exception):
     """Статья не найдена в базе данных!"""
+
+class ArticleEmpty(Exception):
+    """Статья не указана!"""
