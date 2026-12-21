@@ -41,9 +41,13 @@ def load_vectors():
 VECTORS = load_vectors()
 
 
-def search_semantic(query, top_k=5):
+def search_semantic(query, top_k=5, min_score=0.61):
     q = embed([query])[0]
     scored = [(sum(x * y for x, y in zip(q, v)), a) for v, a in zip(VECTORS, ARTICLES)]
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [{**{k: a[k] for k in ("act", "article", "title", "edition_date", "text")},
-             "score": round(s, 3)} for s, a in scored[:top_k]]
+             "score": round(s, 3)} for s, a in scored[:top_k] if s >= min_score]
+
+
+
+search_articles = search_semantic
