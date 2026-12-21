@@ -1,0 +1,31 @@
+﻿модель;запрос;ждали;получили;верно;секунды;текст
+llama3.1:8b;Привет!;text;text;1;30.8;Привет!
+llama3.1:8b;Что ты умеешь?;text;system_info;0;1.1;
+llama3.1:8b;Спасибо, всё понятно;text;system_info;0;1.1;
+llama3.1:8b;Когда можно расторгнуть договор?;search_legal;search_legal;1;1.6;
+llama3.1:8b;Можно ли отказаться от договора в одностороннем порядке?;search_legal;search_legal;1;1.9;
+llama3.1:8b;Что такое существенное изменение обстоятельств?;search_legal;search_legal;1;1.9;
+llama3.1:8b;В какой форме расторгается договор?;search_legal;search_legal;1;1.6;
+llama3.1:8b;Что происходит с обязательствами после расторжения?;search_legal;search_legal;1;1.9;
+llama3.1:8b;Какой срок исковой давности?;search_legal;search_legal;1;1.6;
+llama3.1:8b;Что такое сделка?;search_legal;search_legal;1;1.5;
+llama3.1:8b;Как оформить банкротство?;search_legal;search_legal;1;1.6;
+llama3.1:8b;Найди файл договора аренды;find_file;find_file;1;1.7;
+llama3.1:8b;Где лежит note1.txt?;find_file;read_file;0;1.4;
+llama3.1:8b;Прочитай contract1.txt;read_file;read_file;1;1.5;
+llama3.1:8b;Что написано в letter1.txt?;read_file;read_file;1;1.4;
+llama3.1:8b;Какой размер у contract2.txt?;file_size;file_size;1;1.4;
+llama3.1:8b;Сколько весит statement.txt?;file_size;file_size;1;1.4;
+llama3.1:8b;Открой contract3.txt;open_file;open_file;1;1.4;
+llama3.1:8b;Удали файл note2.txt;delete_file;delete_file;1;1.4;
+llama3.1:8b;Сотри черновик letter1.txt;delete_file;delete_file;1;1.5;
+llama3.1:8b;Запусти калькулятор;run_program;run_program;1;1.5;
+llama3.1:8b;Открой блокнот;run_program;run_program;1;1.5;
+llama3.1:8b;Найди в интернете новости об изменениях ГК РФ;web_search;web_search;1;1.8;
+llama3.1:8b;Поищи в интернете адрес районного суда;web_search;web_search;1;1.6;
+llama3.1:8b;Открой сайт pravo.gov.ru в браузере;open_url;open_url;1;1.6;
+llama3.1:8b;Скачай текст страницы https://pravo.gov.ru;fetch_url;fetch_url;1;1.8;
+llama3.1:8b;Сколько свободной памяти на компьютере?;system_info;system_info;1;1.1;
+llama3.1:8b;Какие программы сейчас запущены?;list_processes;list_processes;1;1.1;
+llama3.1:8b;Убери это;text;delete_file;0;1.6;
+llama3.1:8b;Посмотри договор;text;read_file;0;1.6;
