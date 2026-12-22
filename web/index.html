@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юридический помощник</title>
+<style>
+:root{
+  --navy:#0f3a66;--navy-2:#16497d;--teal:#0e8a96;--teal-d:#0b6f79;
+  --bg:#eef3f8;--card:#fff;--ink:#14263a;--mute:#5b6c80;--line:#dbe4ee;
+  --ok:#1f8f4e;--ok-bg:#e4f5ea;--warn:#b26a00;--warn-bg:#fff3dc;--bad:#c0322b;--bad-bg:#fde7e5;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100%}
+aside{background:linear-gradient(180deg,var(--navy),#0a2a4d);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:4px 8px 16px}
+.brand svg{width:28px;height:28px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#cfe0f2;text-decoration:none;cursor:pointer;min-height:44px}
+nav a svg{width:20px;height:20px;flex:none}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a[aria-current=page]{background:rgba(255,255,255,.16);color:#fff}
+.status{margin-top:auto;font-size:13px;color:#cfe0f2;padding:10px 8px;border-top:1px solid rgba(255,255,255,.14)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0a526;margin-right:7px}
+.dot.on{background:#3ecf7a}
+main{padding:28px clamp(16px,4vw,48px);max-width:1000px;width:100%}
+h1{margin:0 0 4px;font-size:26px}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(15,58,102,.05)}
+.stack{display:flex;flex-direction:column;gap:16px}
+textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff}
+textarea:focus,input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:10px;padding:11px 20px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1px solid var(--teal)}
+.btn.ghost:hover{background:#eaf6f7}
+.btn.danger{background:var(--bad)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--navy);font-size:14px}
+.chip:hover{border-color:var(--teal);background:#f1fafb}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{display:flex;gap:10px;align-items:flex-start;background:#eaf2fb;color:var(--navy);padding:12px 14px;border-radius:10px;font-size:14px}
+.note.warn{background:var(--warn-bg);color:#7a4a00}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.mid{background:#e8eef6;color:var(--navy)}
+.answer-head{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin-bottom:10px}
+.answer-head svg{width:26px;height:26px}
+.answer-text{white-space:pre-wrap;margin:0 0 14px}
+dl.src{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:0;background:#f4f8fc;border-radius:10px;padding:14px}
+dl.src dt{color:var(--mute)}dl.src dd{margin:0;font-weight:600}
+.fulltext{white-space:pre-wrap;background:#fbfdff;border:1px solid var(--line);border-radius:10px;padding:14px;max-height:340px;overflow:auto;margin-top:12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+tr.click{cursor:pointer}tr.click:hover{background:#f4f9fc}
+.tablewrap{overflow-x:auto}
+input[type=search],input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fff;min-height:44px}
+.result{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.result:hover{border-color:var(--teal)}
+.result b{display:block}.result small{color:var(--mute)}
+.result p{margin:6px 0 0;color:#33475c;font-size:14px}
+.spin{width:20px;height:20px;border:3px solid #c7d8e6;border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.empty{color:var(--mute);text-align:center;padding:26px}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,92vw);width:100%;box-shadow:0 20px 60px rgba(10,30,60,.35)}
+dialog::backdrop{background:rgba(10,30,60,.5)}
+.dlg{padding:24px}
+.dlg h2{margin:0 0 8px;display:flex;gap:10px;align-items:center}
+pre.args{background:#f4f8fc;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;margin:12px 0;font-size:14px}
+.act{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.act pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px;color:#33475c}
+.sr{position:absolute;left:-9999px}
+@media (max-width:780px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;flex-direction:column;gap:4px;padding:10px 12px}
+  .brand{padding:0 4px 4px;font-size:15px}
+  nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  nav a{padding:9px 12px;gap:8px}
+  nav a svg{width:18px;height:18px}
+  .status{margin:0;border-top:0;padding:4px 4px 0}
+  dl.src{grid-template-columns:1fr}
+  .row{min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>Юридический помощник</div>
+    <nav id="nav"></nav>
+    <div class="status" id="status">Проверяю…</div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<dialog id="confirmDlg" aria-labelledby="cTitle"><div class="dlg">
+  <h2 id="cTitle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b26a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Подтвердите действие</h2>
+  <p id="cText" style="margin:0"></p>
+  <pre class="args" id="cArgs"></pre>
+  <p style="color:var(--mute);font-size:14px;margin:0 0 16px">Это действие предложила нейросеть. Выполнится только после вашего разрешения. Если сомневаетесь, нажмите «Отклонить».</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="cNo">Отклонить</button><button class="btn danger" id="cYes">Разрешить</button></div>
+</div></dialog>
+
+<dialog id="artDlg" aria-labelledby="aTitle"><div class="dlg">
+  <h2 id="aTitle"></h2>
+  <p id="aMeta" style="color:var(--mute);margin:0 0 10px"></p>
+  <div class="fulltext" id="aText" style="margin-top:0;max-height:55vh"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="aClose">Закрыть</button></div>
+</div></dialog>
+
+<script>
+"use strict";
+const $ = (s, r=document) => r.querySelector(s);
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==="class") el.className=v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v===true) el.setAttribute(k,"");
+    else if (v!==false && v!=null) el.setAttribute(k,v);
+  }
+  for (const kid of kids.flat()){
+    if (kid==null||kid===false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  }
+  return el;
+}
+const ICON = {
+  home:"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
+  search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3",
+  db:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  clock:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"
+};
+function icon(name){
+  const s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("fill","none");
+  s.setAttribute("stroke","currentColor"); s.setAttribute("stroke-width","1.8");
+  s.setAttribute("stroke-linecap","round"); s.setAttribute("stroke-linejoin","round");
+  s.setAttribute("aria-hidden","true");
+  const p = document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d", ICON[name]); s.append(p); return s;
+}
+async function api(path, opts){
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const post = (path, body) => api(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+
+const PAGES = [["home","Вопрос","home"],["search","Поиск","search"],["base","База законов","db"],["history","История","clock"]];
+let state = {};
+
+function buildNav(){
+  const cur = (location.hash||"#home").slice(1);
+  const nav = $("#nav"); nav.replaceChildren(...PAGES.map(([id,label,ic]) =>
+    h("a",{href:"#"+id,"aria-current":cur===id?"page":false}, icon(ic), label)));
+}
+async function refreshStatus(){
+  try{
+    const s = await api("/api/status"); state.status = s;
+    const on = s.ollama;
+    $("#status").replaceChildren(
+      h("div",{}, h("span",{class:"dot"+(on?" on":"")}), on ? "Онлайн (локально)" : "Нейросеть недоступна"),
+      h("div",{style:"opacity:.8;margin-top:4px"}, on ? `Модель: ${s.model}` : "Запустите Ollama. Поиск работает по словам."),
+      h("div",{style:"opacity:.8;margin-top:2px"}, `База: ${s.articles} статей`));
+  }catch(e){ $("#status").textContent = "Сервер не отвечает"; }
+}
+function route(){
+  buildNav();
+  const id = (location.hash||"#home").slice(1);
+  const view = $("#view"); view.replaceChildren();
+  ({home:pageHome, search:pageSearch, base:pageBase, history:pageHistory}[id] || pageHome)(view);
+  document.title = "Юридический помощник";
+}
+
+/* ---------- модальные окна ---------- */
+function openArticle(n){
+  api("/api/article?n="+encodeURIComponent(n)).then(a=>{
+    $("#aTitle").textContent = `Статья ${a.article}. ${a.title}`;
+    $("#aMeta").textContent = `${a.act} · редакция от ${a.edition_date}`;
+    $("#aText").textContent = a.text.trim() || "Текст статьи в базе пуст. Возможно, статья утратила силу: сверьтесь с официальным источником.";
+    $("#artDlg").showModal();
+  }).catch(()=>alert("Статья не найдена"));
+}
+$("#aClose").onclick = () => $("#artDlg").close();
+
+function askConfirm(job, c){
+  $("#cText").textContent = `Нейросеть хочет выполнить: «${c.tool}». Параметры показаны полностью.`;
+  $("#cArgs").textContent = JSON.stringify(c.args, null, 2);
+  const dlg = $("#confirmDlg");
+  const answer = allow => { dlg.close(); post("/api/confirm",{job, allow}).catch(()=>{}); };
+  $("#cYes").onclick = () => answer(true);
+  $("#cNo").onclick = () => answer(false);
+  dlg.oncancel = e => { e.preventDefault(); answer(false); };
+  if (!dlg.open) dlg.showModal();
+}
+
+/* ---------- Главная ---------- */
+const EXAMPLES = ["Когда можно расторгнуть договор?","Какой общий срок исковой давности?","Что такое неустойка?","С какого возраста наступает полная дееспособность?"];
+function pageHome(view){
+  const box = h("textarea",{id:"q",placeholder:"Например: что сказано про расторжение договора?","aria-label":"Ваш юридический вопрос",maxlength:"1000"});
+  const out = h("div",{class:"stack","aria-live":"polite"});
+  const go = h("button",{class:"btn",onclick:()=>ask(box.value.trim())},"Спросить");
+  box.addEventListener("keydown", e=>{ if (e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); go.click(); }});
+  async function ask(q){
+    if (!q) { box.focus(); return; }
+    go.disabled = true;
+    out.replaceChildren(h("div",{class:"card row"}, h("div",{class:"spin"}), "Ищу в базе законов…"));
+    try{
+      const {job} = await post("/api/ask",{question:q});
+      for (let i=0;i<600;i++){
+        await new Promise(r=>setTimeout(r,400));
+        const j = await api("/api/job/"+job);
+        if (j.state==="confirm" && j.confirm) askConfirm(job, j.confirm);
+        if (j.state==="done"){ out.replaceChildren(renderResult(j.result)); break; }
+      }
+    }catch(e){ out.replaceChildren(h("div",{class:"note warn"},"Не удалось получить ответ. Проверьте, что сервер запущен.")); }
+    go.disabled = false;
+  }
+  view.append(h("div",{class:"stack"},
+    h("div",{}, h("h1",{},"Здравствуйте!"), h("p",{class:"lead"},"Задайте юридический вопрос, и я найду ответ в локальной базе законов.")),
+    h("div",{class:"card stack"}, box,
+      h("div",{class:"row"}, go, h("span",{style:"color:var(--mute);font-size:14px"},"Ctrl + Enter")),
+      h("div",{class:"row"}, h("span",{style:"color:var(--mute);font-size:14px"},"Примеры:"), EXAMPLES.map(t=>h("button",{class:"chip",onclick:()=>{box.value=t;ask(t);}},t)))),
+    h("div",{class:"note"},"Справочная информация. Решение принимает человек."),
+    out));
+  box.focus();
+}
+function srcBlock(s){
+  return h("dl",{class:"src"},
+    h("dt",{},"Название акта"), h("dd",{},s.act),
+    h("dt",{},"Статья"), h("dd",{},`${s.article}. ${s.title}`),
+    h("dt",{},"Дата редакции"), h("dd",{},s.edition_date));
+}
+const CHECK = () => { const s=icon("clock"); return s; };
+function renderResult(r){
+  if (r.kind==="law"){
+    const full = h("div",{class:"fulltext",hidden:true});
+    const btn = h("button",{class:"btn ghost",onclick:async()=>{
+      if (full.hidden){ const a = await api("/api/article?n="+encodeURIComponent(r.source.article)); full.textContent = a.text.trim()||"Текст пуст."; full.hidden=false; btn.textContent="Скрыть статью"; }
+      else { full.hidden=true; btn.textContent="Показать статью"; }
+    }},"Показать статью");
+    return h("div",{class:"card stack"},
+      h("div",{class:"answer-head"}, r.search==="keywords" ? h("span",{class:"badge warn"},"Возможно, подходит") : h("span",{class:"badge ok"},"Ответ найден")),
+      r.search==="keywords" && h("div",{class:"note warn"}, "Поиск по смыслу недоступен: нужна запущенная Ollama с моделью bge-m3. Статья найдена по словам и может не подходить к вопросу. Проверьте её сами."),
+      r.how==="extract" && h("div",{class:"note warn"}, "Нейросеть недоступна, поэтому показан фрагмент текста статьи без пересказа."),
+      h("p",{class:"answer-text"}, r.answer),
+      h("div",{}, h("b",{},"Источник"), h("div",{style:"height:6px"}), srcBlock(r.source)),
+      h("div",{}, btn, full),
+      r.others.length>0 && h("div",{class:"row"}, h("span",{style:"color:var(--mute);font-size:14px"},"Ещё найдено:"),
+        r.others.map(o=>h("button",{class:"chip",onclick:()=>openArticle(o.article)},`ст. ${o.article}`))),
+      h("div",{class:"note"},"Ответ справочный. Решение принимает человек."));
+  }
+  if (r.kind==="actions") return h("div",{class:"card"}, h("div",{class:"answer-head"},"Действия"),
+    r.actions.map(a=>h("div",{class:"act"}, h("div",{class:"row"}, h("b",{},a.title), statusBadge(a.status)),
+      h("pre",{},JSON.stringify(a.args)), h("pre",{},a.output))));
+  if (r.kind==="plain") return h("div",{class:"card stack"}, h("div",{class:"answer-head"},"Ответ нейросети"),
+    h("div",{class:"note warn"},"Ответ без ссылки на закон. Не считайте его юридической справкой."), h("p",{class:"answer-text"},r.answer));
+  return h("div",{class:"card stack"}, h("div",{class:"answer-head"},"Ответа нет"), h("p",{class:"answer-text"},r.answer),
+    r.offline && h("div",{class:"note warn"},"Нейросеть сейчас недоступна, поэтому проверялась только база законов."));
+}
+function statusBadge(s){
+  const m = {done:["ok","Выполнено"],declined:["bad","Отклонено"],denied:["bad","Заблокировано"],error:["warn","Ошибка"],allowed:["ok","Разрешено"]}[s]||["mid",s];
+  return h("span",{class:"badge "+m[0]}, m[1]);
+}
+
+/* ---------- Поиск ---------- */
+function pageSearch(view){
+  const inp = h("input",{type:"search",placeholder:"Например: расторжение договора","aria-label":"Поиск по законам"});
+  const list = h("div",{class:"stack","aria-live":"polite"});
+  const find = async () => {
+    const q = inp.value.trim(); if(!q) return;
+    list.replaceChildren(h("div",{class:"row"}, h("div",{class:"spin"}),"Ищу…"));
+    try{
+      const r = await api("/api/search?q="+encodeURIComponent(q));
+      if (!r.items.length){ list.replaceChildren(h("div",{class:"card empty"},"Ничего не найдено. В базе нет подходящих статей.")); return; }
+      const lv = {high:["ok","Высокая релевантность"],mid:["mid","Средняя"],low:["warn","Низкая"]};
+      list.replaceChildren(
+        h("div",{style:"color:var(--mute)"}, `Найдено: ${r.items.length} · поиск ${r.mode==="semantic"?"по смыслу":"по словам"}`),
+        ...r.items.map(i=>h("button",{class:"result",onclick:()=>openArticle(i.article)},
+          h("div",{class:"row",style:"justify-content:space-between"}, h("b",{},`Статья ${i.article}. ${i.title}`), i.level && h("span",{class:"badge "+lv[i.level][0]},lv[i.level][1])),
+          h("small",{},`Редакция от ${i.edition_date}`), h("p",{},i.snippet))));
+    }catch(e){ list.replaceChildren(h("div",{class:"note warn"},"Поиск не удался.")); }
+  };
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter") find(); });
+  view.append(h("div",{class:"stack"}, h("h1",{},"Поиск по законам"),
+    h("div",{class:"row",style:"flex-wrap:nowrap"}, inp, h("button",{class:"btn",onclick:find},"Найти")), list));
+  inp.focus();
+}
+
+/* ---------- База законов ---------- */
+function pageBase(view){
+  const inp = h("input",{type:"search",placeholder:"Номер или слово из названия","aria-label":"Поиск по базе"});
+  const body = h("tbody"); const more = h("button",{class:"btn ghost"},"Показать ещё");
+  const info = h("div",{style:"color:var(--mute)"});
+  let q="", offset=0;
+  async function load(reset){
+    if (reset){ offset=0; body.replaceChildren(); }
+    const r = await api(`/api/articles?q=${encodeURIComponent(q)}&offset=${offset}&limit=50`);
+    r.items.forEach(a=>body.append(h("tr",{class:"click",tabindex:"0",onclick:()=>openArticle(a.article),onkeydown:e=>{if(e.key==="Enter")openArticle(a.article);}},
+      h("td",{},a.article), h("td",{},a.title, a.empty && h("span",{class:"badge warn",style:"margin-left:8px"},"пустой текст")), h("td",{style:"white-space:nowrap"},a.edition_date))));
+    offset += r.items.length; more.hidden = offset >= r.total;
+    const s = state.status; info.textContent = `Найдено статей: ${r.total}` + (s ? ` · редакция от ${s.edition}` : "");
+  }
+  let t; inp.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{q=inp.value; load(true);},250); });
+  more.onclick = () => load(false);
+  view.append(h("div",{class:"stack"}, h("h1",{},"Локальная база законов"),
+    h("p",{class:"lead",style:"margin:0"},"Гражданский кодекс РФ, часть первая. База хранится на вашем компьютере."),
+    inp, info, h("div",{class:"card tablewrap"}, h("table",{}, h("thead",{},h("tr",{},h("th",{},"Статья"),h("th",{},"Название"),h("th",{},"Редакция"))), body)), more));
+  load(true);
+}
+
+/* ---------- История ---------- */
+function pageHistory(view){
+  let filter="all", rows=[];
+  const body = h("tbody"); const pills = h("div",{class:"row"});
+  const FIL = [["all","Все"],["allowed","Разрешено"],["declined","Отклонено"],["denied","Заблокировано"]];
+  function draw(){
+    pills.replaceChildren(...FIL.map(([k,l])=>h("button",{class:"chip"+(filter===k?" on":""),onclick:()=>{filter=k;draw();}},l)));
+    const vis = rows.filter(r=>filter==="all"||r.decision===filter);
+    body.replaceChildren(...(vis.length ? vis.map(r=>h("tr",{},
+      h("td",{style:"white-space:nowrap"},r.ts.replace("T"," ")), h("td",{},r.title),
+      h("td",{style:"word-break:break-word"}, r.args.length>90?r.args.slice(0,90)+"…":r.args, h("div",{style:"color:var(--mute);font-size:14px"}, r.result.length>120?r.result.slice(0,120)+"…":r.result)),
+      h("td",{},statusBadge(r.decision)))) : [h("tr",{},h("td",{colspan:"4",class:"empty"},"Записей пока нет"))]));
+  }
+  async function load(){ try{ rows = await api("/api/history"); }catch(e){ rows=[]; } draw(); }
+  view.append(h("div",{class:"stack"},
+    h("div",{class:"row",style:"justify-content:space-between"}, h("h1",{style:"margin:0"},"История действий"), h("button",{class:"btn ghost",onclick:load},"Показать журнал")),
+    pills, h("div",{class:"card tablewrap"}, h("table",{}, h("thead",{},h("tr",{},h("th",{},"Дата и время"),h("th",{},"Действие"),h("th",{},"Подробности"),h("th",{},"Статус"))), body))));
+  load();
+}
+
+window.addEventListener("hashchange", route);
+route(); refreshStatus(); setInterval(refreshStatus, 10000);
+</script>
+</body>
+</html>
