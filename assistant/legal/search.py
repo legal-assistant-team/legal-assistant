@@ -6,8 +6,13 @@ DATA_PATH = Path(__file__).parent / "data" / "gk_rf_ch29.json"
 
 
 def _load() -> list[dict]:
-    with open(DATA_PATH, encoding="utf-8") as f:
-        return json.load(f)
+    articles = []
+    for path in sorted(DATA_PATH.parent.glob("*.json")):
+        if path.name == "gk_rf_ch29_init.json":  # duplicate of chapter 29
+            continue
+        with open(path, encoding="utf-8") as f:
+            articles += json.load(f)
+    return articles
 
 
 STOP = {
