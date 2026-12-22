@@ -228,13 +228,14 @@ class App:
         found, mode = self.find(question, 5)
         if found:
             text, how = self.compose(question, found)
-            top = found[0]
+            named = re.findall(r"(?:ст\.|стать[а-я]*)\s*(\d+(?:\.\d+)*)", text.lower())
+            top = next((r for r in found[:3] if r["article"] in named), found[0])
             result = {
                 "kind": "law", "answer": text, "how": how, "search": mode,
                 "source": {k: top[k] for k in
                            ("act", "article", "title", "edition_date")},
                 "others": [{"article": r["article"], "title": r["title"]}
-                           for r in found[1:4]],
+                           for r in [x for x in found if x is not top][:3]],
             }
             self._log("ask", {"question": question}, "allowed",
                       f"ст. {top['article']}")
